@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Design system "Pérola & Ameixa" — ver docs/05-design-system.md */
+@theme {
+  --color-pearl: #fbf7f4;
+  --color-porcelain: #ffffff;
+  --color-sand: #f1e8e1;
+  --color-mist: #f7f3f0;
+  --color-ink: #2e1f31;
+  --color-ink-muted: #6b5a6e;
+  --color-ink-soft: #8f8191;
+  --color-plum: #5b3a63;
+  --color-plum-dark: #482c4f;
+  --color-rose: #a8566b;
+  --color-blush: #efd3d2;
+  --color-lavender: #e7ddf0;
+  --color-gold: #b8966a;
+  --color-line: #e4d9d2;
+  --color-success: #3f7a5a;
+  --color-success-bg: #e3f0e8;
+  --color-warning: #8a5a0c;
+  --color-warning-bg: #fbefd9;
+  --color-danger: #b3261e;
+  --color-danger-bg: #f8e1df;
+
+  --font-serif: var(--font-bodoni), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --shadow-soft: 0 1px 2px rgb(46 31 49 / 0.06);
+  --shadow-lift: 0 12px 32px -12px rgb(46 31 49 / 0.22);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-pearl);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-lavender);
+}
+
+/* Forma amêndoa: assinatura visual da marca */
+.almond {
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-pearl), 0 0 0 4px var(--color-plum);
+}
+
+/* Fotografia ainda não fornecida: textura tonal discreta */
+.photo-slot {
+  background:
+    radial-gradient(120% 80% at 30% 20%, rgb(255 255 255 / 0.55), transparent 60%),
+    var(--slot, var(--color-sand));
+}
+
+dialog::backdrop {
+  background: rgb(46 31 49 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.6s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

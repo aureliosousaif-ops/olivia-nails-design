@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo descartável — Olívia Nails Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7F4;--surface:#fff;--surface-2:#F1E8E1;--text:#2E1F31;--muted:#6B5A6E;
+  --primary:#5B3A63;--primary-h:#482C4F;--accent:#A8566B;--blush:#EFD3D2;--lav:#E7DDF0;
+  --gold:#B8966A;--border:#E4D9D2;--success:#3F7A5A;--warning:#9A6510;--danger:#B3261E;
+  --almond:50% 50% 46% 46% / 62% 62% 38% 38%;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+.serif{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+em{font-style:italic;color:var(--accent)}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+.note{background:var(--primary);color:var(--bg);font-size:13px;text-align:center;padding:6px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font-family:"Bodoni Moda",serif;font-style:italic;font-size:28px;color:var(--primary)}
+.logo small{display:block;font:600 10px/1 Manrope;letter-spacing:.2em;color:var(--gold);font-style:normal}
+nav a{color:var(--text);text-decoration:none;margin-left:28px;font-weight:500}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;border:0;font:600 15px Manrope;cursor:pointer;text-decoration:none;transition:background .15s var(--ease),transform .15s}
+.btn-primary{background:var(--primary);color:var(--bg)}
+.btn-primary:hover{background:var(--primary-h)}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{border:1.5px solid var(--primary);color:var(--primary);background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--primary)}
+.link{color:var(--accent);font-weight:600;text-decoration:none}
+.link:hover{text-decoration:underline}
+.overline{font:600 12px/1 Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;padding:64px 0 96px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.05;margin:16px 0 20px}
+.hero p{color:var(--muted);max-width:46ch;margin-bottom:32px}
+.actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.almond{aspect-ratio:3/4;border-radius:var(--almond);background:linear-gradient(160deg,var(--blush),var(--lav));position:relative;display:grid;place-items:center;color:var(--muted);font-size:14px;animation:breathe 1.2s var(--ease) both}
+.almond::after{content:"";position:absolute;inset:-14px;border:1px solid var(--gold);border-radius:var(--almond);opacity:.7}
+.almond img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:var(--almond);z-index:1}
+@keyframes breathe{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+section{padding:72px 0;border-top:1px solid var(--border)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px}
+h2{font-size:clamp(26px,3.5vw,36px);line-height:1.2}
+.rows{display:grid;gap:0}
+.row{display:grid;grid-template-columns:72px 1fr auto auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--border)}
+.thumb{width:72px;height:90px;border-radius:var(--almond);background:var(--blush)}
+.row h3{font-size:18px;font-weight:600}
+.row p{color:var(--muted);font-size:14px}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal div{aspect-ratio:4/5;border-radius:16px;background:var(--surface-2)}
+.gal div:nth-child(3n){background:var(--blush)}.gal div:nth-child(4n){background:var(--lav)}
+.book{display:grid;grid-template-columns:8fr 4fr;gap:32px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.summary{border-top:3px solid var(--gold)}
+.steps{display:flex;gap:8px;margin-bottom:24px}
+.steps span{width:14px;height:18px;border-radius:var(--almond);border:1.5px solid var(--primary)}
+.steps span.on{background:var(--primary)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.slot{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:600 15px Manrope;font-variant-numeric:tabular-nums;cursor:pointer}
+.slot:hover{border-color:var(--primary)}
+.slot[aria-pressed=true]{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+.slot:disabled{text-decoration:line-through;color:#b9adb6;cursor:not-allowed}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sw{border:1px solid var(--border);border-radius:16px;overflow:hidden;font-size:13px;background:var(--surface)}
+.sw i{display:block;height:64px}.sw p{padding:8px 12px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font:600 12px Manrope;padding:4px 10px;border-radius:999px}
+footer{background:var(--surface-2);padding:48px 0;margin-top:48px;color:var(--muted);font-size:14px}
+.sticky{display:none}
+@media (max-width:767px){
+  nav{display:none}
+  .hero,.book{grid-template-columns:1fr}
+  .hero{padding:24px 0 64px}
+  .hero .almond{max-width:280px;margin:auto;order:-1}
+  .row{grid-template-columns:56px 1fr;}.row .num,.row .btn{grid-column:2}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .sticky{display:block;position:sticky;bottom:0;padding:12px 24px;background:rgb(251 247 244 / .94);border-top:1px solid var(--border)}
+  .sticky .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note">Protótipo descartável da Fase 1 — fotos, textos e preços são marcadores, não conteúdo real.</div>
+<div class="wrap">
+  <header>
+    <div class="logo">Olívia<small>NAILS DESIGNER</small></div>
+    <nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#">Sobre</a><a href="#">Contato</a></nav>
+    <a class="btn btn-primary" href="#agendar">Agendar</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="overline">Nail designer · cidade a confirmar</span>
+      <h1 class="serif">Unhas que <em>abraçam</em> a sua melhor versão.</h1>
+      <p>Sua beleza, meu cuidado e um toque de magia em cada detalhe. Escolha o serviço, veja os horários livres e garanta o seu momento.</p>
+      <div class="actions"><a class="btn btn-primary" href="#agendar">Agendar horário</a><a class="link" href="#servicos">Ver serviços →</a></div>
+    </div>
+    <div class="almond"><img src="img/olivia.jpg" alt="Olívia, nail designer, no estúdio" onerror="this.remove()"><span>retrato da Olívia</span></div>
+  </div>
+
+  <section id="servicos">
+    <div class="sec-head"><h2 class="serif">Serviços</h2><a class="link" href="#">Ver todos →</a></div>
+    <div class="rows">
+      <div class="row"><div class="thumb"></div><div><h3>Alongamento em gel</h3><p>Nome e descrição a confirmar</p></div><span class="num">2h · R$ —</span><a class="btn btn-ghost" href="#agendar">Agendar</a></div>
+      <div class="row"><div class="thumb" style="background:var(--lav)"></div><div><h3>Manutenção</h3><p>Nome e descrição a confirmar</p></div><span class="num">1h30 · R$ —</span><a class="btn btn-ghost" href="#agendar">Agendar</a></div>
+      <div class="row"><div class="thumb" style="background:var(--surface-2)"></div><div><h3>Esmaltação em gel</h3><p>Nome e descrição a confirmar</p></div><span class="num">1h · R$ —</span><a class="btn btn-ghost" href="#agendar">Agendar</a></div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="sec-head"><h2 class="serif">Galeria</h2><a class="link" href="#">Ver galeria →</a></div>
+    <div class="gal"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </section>
+
+  <section id="agendar">
+    <h2 class="serif" style="margin-bottom:24px">Agendamento — etapa de horário</h2>
+    <div class="book">
+      <div class="card">
+        <div class="steps" aria-label="Etapa 4 de 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+        <span class="overline">Sábado, 12 de dezembro</span>
+        <p style="margin-top:16px;font-weight:600">Manhã</p>
+        <div class="slots"><button class="slot">08:00</button><button class="slot" disabled>09:30</button><button class="slot">11:00</button></div>
+        <p style="font-weight:600">Tarde</p>
+        <div class="slots"><button class="slot" aria-pressed="true">14:00</button><button class="slot">15:30</button><button class="slot" disabled>17:00</button></div>
+        <div class="actions" style="justify-content:space-between"><button class="btn btn-ghost">Voltar</button><button class="btn btn-primary">Continuar</button></div>
+      </div>
+      <aside class="card summary">
+        <span class="overline">Resumo</span>
+        <h3 class="serif" style="font-size:24px;margin:8px 0 16px">Alongamento em gel</h3>
+        <p>12/12 · <span class="num">14:00–16:00</span></p>
+        <p style="color:var(--muted)">Total <span class="num">R$ —</span> · Sinal <span class="num">R$ 30,00</span> (abatido no dia)</p>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="serif" style="margin-bottom:24px">Design system — paleta e estados</h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#FBF7F4"></i><p>Pérola #FBF7F4</p></div>
+      <div class="sw"><i style="background:#F1E8E1"></i><p>Areia #F1E8E1</p></div>
+      <div class="sw"><i style="background:#2E1F31"></i><p>Ameixa noite #2E1F31</p></div>
+      <div class="sw"><i style="background:#5B3A63"></i><p>Ameixa #5B3A63</p></div>
+      <div class="sw"><i style="background:#A8566B"></i><p>Rosé #A8566B</p></div>
+      <div class="sw"><i style="background:#EFD3D2"></i><p>Blush #EFD3D2</p></div>
+      <div class="sw"><i style="background:#E7DDF0"></i><p>Lavanda #E7DDF0</p></div>
+      <div class="sw"><i style="background:#B8966A"></i><p>Champanhe #B8966A</p></div>
+    </div>
+    <div class="badges" style="margin-top:24px">
+      <span class="badge" style="background:#FBEFD9;color:var(--warning)">Aguardando sinal</span>
+      <span class="badge" style="background:#E3F0E8;color:var(--success)">Confirmado</span>
+      <span class="badge" style="background:var(--lav);color:var(--primary)">Concluído</span>
+      <span class="badge" style="background:#F8E1DF;color:var(--danger)">Cancelado / falta</span>
+    </div>
+  </section>
+</div>
+<div class="sticky"><a class="btn btn-primary" href="#agendar">Agendar horário</a></div>
+<footer><div class="wrap">Rua 01 esq. c/ Rua 13, nº 55 — Setor Jardim América (referência: em frente ao Campo da Trimil) · Políticas · Área da profissional</div></footer>
+<script>
+document.querySelectorAll('.slot:not(:disabled)').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.slot').forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true');
+}));
+</script>
+</body>
+</html>
